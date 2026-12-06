@@ -12,6 +12,7 @@ const weekEnd = tp.date.weekday("YYYY-MM-DD", 6);
 
 tags:
   - 日记/周记
+cssclass: weekly-note
 title: "周记 · <% weekStart %> ~ <% weekEnd %>"
 type:
   - 日记
@@ -54,8 +55,6 @@ aliases:
 ```
 
 # 三、日度轨迹串联 📅
-<div class="wkw-week-links">
-
 > 💡 *快速定位每日记录，提取趋势关键词*
 
 - 周一：__________ [[<% tp.date.weekday("YYYY-MM-DD", 0) %>]]
@@ -65,8 +64,6 @@ aliases:
 - 周五：__________ [[<% tp.date.weekday("YYYY-MM-DD", 4) %>]]
 - 周六：__________ [[<% tp.date.weekday("YYYY-MM-DD", 5) %>]]
 - 周日：__________ [[<% tp.date.weekday("YYYY-MM-DD", 6) %>]]
-
-</div>
 
 # 四、高光时刻与复利 ✨
 - 最具成就感的成果：__________
