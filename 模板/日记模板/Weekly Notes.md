@@ -54,9 +54,9 @@ aliases:
 ```
 
 # 三、日度轨迹串联 📅
-> 💡 *快速定位每日记录，提取趋势关键词*
-
 <div class="wkw-week-links">
+
+> 💡 *快速定位每日记录，提取趋势关键词*
 
 - 周一：__________ [[<% tp.date.weekday("YYYY-MM-DD", 0) %>]]
 - 周二：__________ [[<% tp.date.weekday("YYYY-MM-DD", 1) %>]]
