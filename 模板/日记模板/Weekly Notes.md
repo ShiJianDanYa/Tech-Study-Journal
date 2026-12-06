@@ -55,13 +55,18 @@ aliases:
 
 # 三、日度轨迹串联 📅
 > 💡 *快速定位每日记录，提取趋势关键词*
-- 周一：__________ `[[<% tp.date.weekday("YYYY-MM-DD", 0) %>]]`
-- 周二：__________ `[[<% tp.date.weekday("YYYY-MM-DD", 1) %>]]`
-- 周三：__________ `[[<% tp.date.weekday("YYYY-MM-DD", 2) %>]]`
-- 周四：__________ `[[<% tp.date.weekday("YYYY-MM-DD", 3) %>]]`
-- 周五：__________ `[[<% tp.date.weekday("YYYY-MM-DD", 4) %>]]`
-- 周六：__________ `[[<% tp.date.weekday("YYYY-MM-DD", 5) %>]]`
-- 周日：__________ `[[<% tp.date.weekday("YYYY-MM-DD", 6) %>]]`
+
+<div class="wkw-week-links">
+
+- 周一：__________ [[<% tp.date.weekday("YYYY-MM-DD", 0) %>]]
+- 周二：__________ [[<% tp.date.weekday("YYYY-MM-DD", 1) %>]]
+- 周三：__________ [[<% tp.date.weekday("YYYY-MM-DD", 2) %>]]
+- 周四：__________ [[<% tp.date.weekday("YYYY-MM-DD", 3) %>]]
+- 周五：__________ [[<% tp.date.weekday("YYYY-MM-DD", 4) %>]]
+- 周六：__________ [[<% tp.date.weekday("YYYY-MM-DD", 5) %>]]
+- 周日：__________ [[<% tp.date.weekday("YYYY-MM-DD", 6) %>]]
+
+</div>
 
 # 四、高光时刻与复利 ✨
 - 最具成就感的成果：__________
