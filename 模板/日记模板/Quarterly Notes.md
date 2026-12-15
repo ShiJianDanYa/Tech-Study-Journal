@@ -1,27 +1,42 @@
 ---
 <%*
+const noteTitle = tp.file.title || "";
+const yearMatch = /(\d{4})/.exec(noteTitle);
+const seasonMatch = /(\d{4})年(春|夏|秋|冬)/.exec(noteTitle);
+const nowDate = new Date();
+const year = yearMatch ? +yearMatch[1] : nowDate.getFullYear();
+// 季节 → 锚定季度：冬→1（2月）、春→2（5月）、夏→3（8月）、秋→4（11月），和插件季节锚点一致
+const seasonQuarter = { "春": 2, "夏": 3, "秋": 4, "冬": 1 };
+const quarter = seasonMatch && seasonQuarter[seasonMatch[2]]
+	? seasonQuarter[seasonMatch[2]]
+	: Math.ceil((nowDate.getMonth() + 1) / 3);
+const quarterLabel = year + "年第" + quarter + "季度";
 const config = {
   adcode: "",
-  weather: ""
+  weather: "",
+  date: year + "-" + String(quarter * 3).padStart(2, "0") + "-01"
 };
 const meta = await tp.user.getDiaryMeta(tp, config);
+const author = (await tp.system.prompt("输入季记作者")) || "简单";
+const keyword = (await tp.system.suggester(["深耕", "转型", "蓄力", "爆发", "复盘", "破局"], ["🌊", "🔄", "🔋", "🌟", "🔍", "🔓"], false, "本季度核心关键词")) || "🌱";
+const align = (await tp.system.suggester(["超前", "符合预期", "略有滞后", "需重点调整"], ["🟢", "🟡", "🟠", "🔴"], false, "年度目标对齐度")) || "🟡";
 %>
 
 tags:
   - 日记/季记
-title: "季记 · <% tp.date.now("YYYY年") %>第<% Math.ceil(tp.date.now("M")/3) %>季度"
+title: "季记 · <% quarterLabel %>"
 type:
   - 日记
   - 季记
-季度: <% tp.date.now("YYYY年") %>第<% Math.ceil(tp.date.now("M")/3) %>季度
+季度: <% quarterLabel %>
 创建时间: <% tp.file.creation_date("YYYY-MM-DD HH:mm:ss") %>
 修改时间: <% tp.file.last_modified_date("YYYY-MM-DD HH:mm:ss") %>
-作者: <% tp.system.prompt("输入季记作者") %>
-本季度核心关键词: <% tp.system.suggester(["深耕", "转型", "蓄力", "爆发", "复盘", "破局"], ["🌊", "🔄", "🔋", "🌟", "🔍", "🔓"], false, "本季度核心关键词") %>
-年度目标对齐度: <% tp.system.suggester(["超前", "符合预期", "略有滞后", "需重点调整"], ["🟢", "🟡", "🟠", "🔴"], false, "年度目标对齐度") %>
+作者: <% author %>
+本季度核心关键词: <% keyword %>
+年度目标对齐度: <% align %>
 aliases:
-  - 季记-<% tp.date.now("YYYY年") %>第<% Math.ceil(tp.date.now("M")/3) %>季度
-  - 季记 · <% tp.date.now("YYYY年") %>第<% Math.ceil(tp.date.now("M")/3) %>季度
+  - 季记-<% quarterLabel %>
+  - 季记 · <% quarterLabel %>
 
 ---
 # 一、本季度概览 🌍

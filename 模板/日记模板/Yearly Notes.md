@@ -1,33 +1,42 @@
 ---
 <%*
+const yearMatch = /(\d{4})/.exec(tp.file.title || "");
+const noteYear = yearMatch ? +yearMatch[1] : new Date().getFullYear();
+const yearLabel = noteYear + "年";
 const config = {
   location: "山东省肥城市安驾庄镇",  // 年度主要居住地，可手动修改
   adcode: "",  // 若指定 adcode，优先根据 adcode 获取地理编码
-  weather: ""
+  weather: "",
+  date: noteYear + "-01-01"
 };
 const meta = await tp.user.getDiaryMeta(tp, config);
+const lunarEnd = await tp.user.getLunarDate(tp, noteYear + "-12-31");
+const climate = (await tp.system.suggester(["四季分明", "温暖如春", "多雨湿润", "干燥少雨", "极端天气多", "舒适宜人"], ["🌸☀️🍂❄️", "🌷🌞", "🌧️💧", "🏜️🌵", "⛈️🌪️", "🌤️✨"], false, "年度气候感受")) || "🌤️";
+const author = (await tp.system.prompt("输入年记作者")) || "简单";
+const theme = (await tp.system.suggester(["成长", "蜕变", "沉淀", "突破", "转折", "稳定", "探索", "重构"], ["🌱", "🦋", "📚", "💥", "🔀", "🛡️", "🔭", "🏗️"], false, "年度核心主题")) || "🌱";
+const score = (await tp.system.suggester(["⭐️⭐️⭐️⭐️⭐️", "⭐️⭐️⭐️⭐️", "⭐️⭐️⭐️", "⭐️⭐️", "⭐️"], ["S", "A", "B", "C", "D"], false, "年度综合状态")) || "🟡";
 %>
 
 tags:
   - 日记/年记
   - 年度复盘
-title: "年记 · <% tp.date.now("YYYY年") %>"
+title: "年记 · <% yearLabel %>"
 type:
   - 日记
   - 年记
-年份: <% tp.date.now("YYYY年") %>
+年份: <% yearLabel %>
 创建时间: <% tp.file.creation_date("YYYY-MM-DD HH:mm:ss") %>
 修改时间: <% tp.file.last_modified_date("YYYY-MM-DD HH:mm:ss") %>
-农历起止: <% meta.lunarDate %> · <% await tp.user.getLunarDate(tp, tp.date.now("YYYY-12-31")) %>
+农历起止: <% meta.lunarDate %> · <% lunarEnd %>
 星期: <% tp.file.creation_date("dddd") %>
 📍 年度主要位置: <% meta.location %>
-🌤️ 年度气候感受: <% tp.system.suggester(["四季分明", "温暖如春", "多雨湿润", "干燥少雨", "极端天气多", "舒适宜人"], ["🌸☀️🍂❄️", "🌷🌞", "🌧️💧", "🏜️🌵", "⛈️🌪️", "🌤️✨"], false, "年度气候感受") %>
-作者: <% tp.system.prompt("输入年记作者") %>
-年度核心主题: <% tp.system.suggester(["成长", "蜕变", "沉淀", "突破", "转折", "稳定", "探索", "重构"], ["🌱", "🦋", "📚", "💥", "🔀", "🛡️", "🔭", "🏗️"], true, "年度核心主题") %>
-年度状态评分: <% tp.system.suggester(["⭐️⭐️⭐️⭐️⭐️", "⭐️⭐️⭐️⭐️", "⭐️⭐️⭐️", "⭐️⭐️", "⭐️"], ["S", "A", "B", "C", "D"], false, "年度综合状态") %>
+🌤️ 年度气候感受: <% climate %>
+作者: <% author %>
+年度核心主题: <% theme %>
+年度状态评分: <% score %>
 aliases:
-  - "年记-<% tp.date.now("YYYY年") %>"
-  - "年度复盘-<% tp.date.now("YYYY年") %>"
+  - "年记-<% yearLabel %>"
+  - "年度复盘-<% yearLabel %>"
 ---
 # 一、年度概览 🌍
 - 一句话总结本年度：__________
@@ -60,10 +69,10 @@ aliases:
 
 # 五、跨周期轨迹串联 📅
 > 💡 *建议通过 `[[ ]]` 双向链接快速定位季度/月度原始记录*
-- Q1 关键词：__________ `[[季记 · <% tp.date.now("YYYY") %>年第1季度]]`
-- Q2 关键词：__________ `[[季记 · <% tp.date.now("YYYY") %>年第2季度]]`
-- Q3 关键词：__________ `[[季记 · <% tp.date.now("YYYY") %>年第3季度]]`
-- Q4 关键词：__________ `[[季记 · <% tp.date.now("YYYY") %>年第4季度]]`
+- Q1 关键词：__________ `[[季记 · <% noteYear %>年第1季度]]`
+- Q2 关键词：__________ `[[季记 · <% noteYear %>年第2季度]]`
+- Q3 关键词：__________ `[[季记 · <% noteYear %>年第3季度]]`
+- Q4 关键词：__________ `[[季记 · <% noteYear %>年第4季度]]`
 
 # 六、下一年战略规划 🎯
 - 年度身份定位（我想成为___的人）：__________

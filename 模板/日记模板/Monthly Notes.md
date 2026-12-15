@@ -1,32 +1,41 @@
 ---
 <%*
-const config = { 
-	adcode: "", 
-	weather: "" 
+const monthMatch = /(\d{4})年(\d{1,2})月/.exec(tp.file.title || "");
+const nowDate = new Date();
+const year = monthMatch ? +monthMatch[1] : nowDate.getFullYear();
+const month = monthMatch ? +monthMatch[2] : nowDate.getMonth() + 1;
+const p2 = (v) => String(v).padStart(2, "0");
+const monthLabel = year + "年" + p2(month) + "月";
+const config = {
+	adcode: "",
+	weather: "",
+	date: year + "-" + p2(month) + "-01"
 };
 const meta = await tp.user.getDiaryMeta(tp, config);
+const author = (await tp.system.prompt("输入月记作者")) || "简单";
+const keyword = (await tp.system.suggester(
+	["成长", "调整", "冲刺", "休整", "突破", "迷茫"],
+	["🌱", "🔄", "🚀", "🛋️", "💥", "❓"],
+	false,
+	"本月核心关键词"
+)) || "🌱";
 %>
 
 tags: 
   - 日记/月记
-title: "月记 · <% tp.date.now("YYYY年MM月") %>"
+title: "月记 · <% monthLabel %>"
 type: 
   - 日记
   - 月记
-月份: <% tp.date.now("YYYY年MM月") %>
+月份: <% monthLabel %>
 创建时间: <% tp.file.creation_date("YYYY-MM-DD HH:mm:ss") %> 
 修改时间: <% tp.file.last_modified_date("YYYY-MM-DD HH:mm:ss") %> 
-作者: <% tp.system.prompt("输入月记作者") %> 
-本月核心关键词: <% tp.system.suggester(
-["成长","调整","冲刺","休整","突破","迷茫"], // 显示选项 
-["🌱","🔄","🚀","🛋️","💥","❓"], // 实际返回值 
-false, // allowFreeInput（是否允许手动输入） 
-"本月核心关键词" // 提示文本 
-) %>
+作者: <% author %> 
+本月核心关键词: <% keyword %>
 aliases:
-  - 月记-<% tp.date.now("YYYY年MM月") %>
+  - 月记-<% monthLabel %>
 ---
-# 月记 · <% tp.date.now("YYYY年MM月") %>
+# 月记 · <% monthLabel %>
 ## 一、本月概览
 > 一句话总结本月状态：__________
 
@@ -52,5 +61,4 @@ aliases:
 1. 核心目标（不超过 3 个）：__________ 
 2. 具体行动：__________ 
 3. 风险预案：__________
-
 

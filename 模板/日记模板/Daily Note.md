@@ -1,10 +1,36 @@
 ---
 <%*
+// 目标日期：优先解析文件名（如 2026年12月14日 / 2026-12-14），兼容从日历点其他日期创建
+function parseDiaryDate(title) {
+    const m = /(\d{4})年(\d{1,2})月(\d{1,2})日/.exec(title || "") || /(\d{4})-(\d{1,2})-(\d{1,2})/.exec(title || "");
+    if (m) {
+        const y = +m[1], mo = +m[2], d = +m[3];
+        const dt = new Date(y, mo - 1, d);
+        if (dt.getFullYear() === y && dt.getMonth() === mo - 1 && dt.getDate() === d) {
+            const p2 = (v) => String(v).padStart(2, "0");
+            return {
+                iso: y + "-" + p2(mo) + "-" + p2(d),
+                week: ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"][dt.getDay()]
+            };
+        }
+    }
+    return { iso: tp.date.now("YYYY-MM-DD"), week: tp.file.creation_date("dddd") };
+}
+const target = parseDiaryDate(tp.file.title);
 const config = {
     adcode: "",  // 若指定adcode，优先根据adcode获取该地理编码对应的天气
-    weather: ""
+    weather: "",
+    date: target.iso  // 农历按目标笔记日期取，而不是按今天
 };
 const meta = await tp.user.getDiaryMeta(tp, config);
+// 弹窗取消（Esc/关闭）不中断模板：没选就退回默认值，避免生成未处理的模板源码
+const author = (await tp.system.prompt("输入日记作者")) || "简单";
+const mood = (await tp.system.suggester(
+    ["开心", "愤怒", "悲伤", "忧愁", "平静", "期待"],
+    ["😄", "😡", "😢", "😟", "😐", "🤩"],
+    false,
+    "心情"
+)) || "😐";
 %>
 
 tags:
@@ -12,20 +38,20 @@ tags:
 title: <% tp.file.title %>
 type:
   - 日记
-date: <% tp.date.now("YYYY-MM-DD") %>
+date: <% target.iso %>
 创建时间: <% tp.file.creation_date("YYYY-MM-DD HH:mm:ss") %>
 修改时间: <% tp.file.last_modified_date("YYYY-MM-DD HH:mm:ss") %>
 农历: <% meta.lunarDate %>
-星期: <% tp.file.creation_date("dddd") %>
+星期: <% target.week %>
 位置: <% meta.location %>
 ☁️: <% meta.weather %>
-作者: <% tp.system.prompt("输入日记作者")%>
-心情: <% tp.system.suggester(["开心","愤怒","悲伤","忧愁","平静","期待"],["😄","😡","😢","😟","😐","🤩"],true,'心情')%>
+作者: <% author %>
+心情: <% mood %>
 aliases:
-  - Daily Note - <% tp.date.now("YYYY-MM-DD") %>
+  - Daily Note - <% target.iso %>
 
 ---
-# Daily Note - <% tp.date.now("YYYY-MM-DD") %>
+# Daily Note - <% target.iso %>
 
 ## 1— 📅 今日任务与时间规划
 
