@@ -10,7 +10,6 @@ date: 2026-03-29
 banner: "![[pixel-banner-images/2B Floral.jpg]]"
 banner-height: 480
 ---
-
 # 1— 引入问题
 到底java是什么?
 # 2— 核心内容
@@ -29,14 +28,12 @@ Java是一门非常火的计算机语言。（也叫做编程语言）​
 >[!NOTE]  助记 司马58同城
 >6. <font color="#ff5c00">2004 java5 java第一个大版本更新</font>
 >7. <font color="#ff5c00">2014 Java8 绝大部分公司使用</font>
-
 ## 2.3— java版本区别
 >[!NOTE]  助记 助记 🐍是基础 上面有♣️小型 🪿企业
 >
 1 <font color="#ff0000">java se 标准版(镖准) 桌面应用开发 是其他两个版本的基础</font>
 2 <font color="#ff0000">java me 小型版 嵌入式和小型移动设备</font>
 3 <font color="#ff0000">java ee java语言企业版 web方向的网站开发</font>
-
 ## 2.4— java用途
 1. 桌面应用开发
 2. 企业级应用开发
@@ -74,14 +71,12 @@ java（混合型）
 <font color="#ff5c00">Java语言运行在虚拟机中</font>
 ## 2.8— jdk jre jvm 三者关系
 ### 2.8.1— 区别
-
 | 名字   | jdk | jre | jvm |
 | ---- | --- | --- | --- |
 | 核心类库 | 有   | 有   | 无   |
 | 开发工具 | 有   | 无   | 无   |
 | 运行工具 | 有   | 有   | 无   |
 | jvm  | 有   | 有   | 我就是 |
-|      |     |     |     |
 ### 2.8.2— JDK
 <font color="#ff0000">java开发工具包</font>
 1. jvm <font color="#7030a0"> java虚拟机 运行java程序的地方</font>

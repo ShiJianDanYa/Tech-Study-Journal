@@ -10,7 +10,6 @@ date: 2026-03-29
 banner: "![[pixel-banner-images/冰雪2b (3).jpg]]"
 banner-height: 650
 ---
-# 知识目录
 
 # 1— 引入问题
 在电脑上怎么运行java程序,是直接运行就行吗?
