@@ -5,7 +5,7 @@ tags:
   - HelloWorld
 date: 2026-02-10
 创建时间: 2026-02-10 18:42:41
-修改时间: 2026-02-10 18:42:41
+修改时间: 2026-12-25 15:02:39
 星期: 星期二
 banner: "![[pixel-banner-images/冰雪2b (5).jpg]]"
 banner-height: 1260
@@ -18,7 +18,7 @@ banner-height: 1260
 2. 编译  `javac 文件名.java` (会产生 `同名.class 文件`)
 3. 运行  `java 文件名`（注意这里 `不需要后缀`）
 
-截图
+截图 
 ![[HelloWorld_2026-03-30_22-58-09.png]]
 
 ```java
