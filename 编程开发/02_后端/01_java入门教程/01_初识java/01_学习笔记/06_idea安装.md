@@ -10,16 +10,14 @@ date: 2026-03-30
 banner: "![[pixel-banner-images/冰雪2b (4).jpg]]"
 banner-height: 1280
 ---
-# 知识目录
-
 # 1— 引入问题
 怎么下载安装idea
 # 2— 核心内容
-## 1— 下载idea安装包
+## 2.1— 下载idea安装包
 [点击跳转idea官网](https://www.jetbrains.com/idea/download/?section=windows)
 下载步骤
 ![[idea安装_2026-04-12_22-23-09.png]]
-## 2— idea安装
+## 2.2— idea安装
 第一步
 双击idea安装包
 ![[idea安装_2026-04-12_21-28-05.png]]
@@ -58,7 +56,7 @@ banner-height: 1280
 第七步 检查安装是否成功
 回到桌面，看是否有idea的快捷图标，如果有，就代表安装成功
 ![[idea安装_2026-04-12_22-20-30.png]]
-## 3— idea删除历史记录
+## 2.3— idea删除历史记录
 IDEA是如果电脑上已经安装过老版本的IDEA，可以卸载，也可以用老版的。如需卸载，一定要卸载干净。
 如果电脑是第一次安装，直接跳过
 删除记录图解
@@ -70,7 +68,7 @@ IDEA是如果电脑上已经安装过老版本的IDEA，可以卸载，也可以
 第一个位置在：C：\Users\自己电脑名\AppData\Local\JetBrains，把JetBrains文件夹全部删除
 第二个位置在:C:\ProgramData\Microsoft\Windows\Start Menu\Programs\JetBrains把JetBrains文件夹全部删除
 注意 AppData是隐藏文件夹，一定要上面操作先显示电脑隐藏文件夹，否则无法看到该文件夹
-## 4— 激活
+## 2.4— 激活
 淘宝成品账号
 或者公司提供
 学校提供 教育邮箱
