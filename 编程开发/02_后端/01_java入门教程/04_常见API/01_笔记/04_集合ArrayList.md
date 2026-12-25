@@ -12,7 +12,6 @@ banner: pixel-banner-images/粉色套裝 (5).jpg
 banner-height: 760
 ---
 # 知识目录
-
 # 1— 引入问题
 数组一旦定义完成长度是不可变的
 增加 删除 插入 数据 都会很麻烦 
@@ -44,7 +43,6 @@ ArrayList<String> list = new ArrayList<String>();
 ArrayList<String> list = new ArrayList<>();
 ```
 ## 方法
-
 | 方法名                      | 说明   |
 | ------------------------ | ---- |
 | boolean add(E e)         | 添加数据 |

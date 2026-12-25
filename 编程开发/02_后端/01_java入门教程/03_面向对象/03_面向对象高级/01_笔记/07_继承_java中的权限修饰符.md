@@ -11,7 +11,6 @@ date: 2026-03-25
 banner: "![[pixel-banner-images/樱岛麻衣 (5).jpg]]"
 banner-height: 710
 ---
-
 # 1— 引入问题
 在前面学习的知识点里 
 2.了解：子类重写父类方法时，访问权限子类必须大于等于父类（空着不写< protected<public)

@@ -12,7 +12,6 @@ banner: pixel-banner-images/粉色套裝 (4).jpg
 banner-height: 950
 ---
 # 知识目录
-
 # 1— 引入问题
 拼接字符串
 ```java
@@ -41,14 +40,12 @@ public StringBuilder(String str)		创建StringBuilder容器，包含指定的內
 
 ```
 ## 常用方法
-
 | 方法名                        | 说明              |
 | -------------------------- | --------------- |
 | StringBuilder append（任意类型) | 添加数据            |
 | StringBuilder reverse()    | 反转容器中的内容        |
 | int length()               | 返回长度（字符的个数）     |
 | String toString()          | 转回 string 字符串对象 |
-
 代码演示
 ```java
 /*  

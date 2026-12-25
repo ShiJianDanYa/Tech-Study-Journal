@@ -11,7 +11,6 @@ date: 2026-03-17
 banner: "![[pixel-banner-images/2b白.jpg]]"
 banner-height: 880
 ---
-
 # 1— 需要解决问题
 全面认识main
 # 2— 本质 意义 解决方法

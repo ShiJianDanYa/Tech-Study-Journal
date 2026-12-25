@@ -11,7 +11,6 @@ banner: pixel-banner-images/粉色套裝 (2).jpg
 banner-height: 500
 ---
 # 知识目录
-
 # 1— 引入问题
 JAVA 中的输出和随机数,到底是什么?
 前面我们学习了面向对象,里面的类与对象.是我们自己设计的
@@ -64,8 +63,6 @@ public class ch01RandomDouble {
     }  
 }
 ```
-
-
 # 3— 扩展知识
 扩展：在什么情况下，我不需要导包？
 情况一：如果使用本包中的类
