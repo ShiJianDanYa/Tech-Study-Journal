@@ -5,7 +5,7 @@ tags:
   - 字面量
 date: 2026-02-11
 创建时间: 2026-02-11 13:38:27
-修改时间: 2026-12-25 19:41:52
+修改时间: 2026-12-25 20:12:56
 星期: 星期三
 banner: "![[pixel-banner-images/冰雪2b (9).jpg]]"
 banner-height: 530
@@ -59,23 +59,6 @@ public class LiteralValue {
        System.out.println("null");  
     }  
 }
-```
-运行结果
-```Test
-666
--777
-3.14
--3.14
-hello world
-hello world
-a
-b
-true
-false
-null
-
-进程已结束，退出代码为 0
-
 ```
 ## 3— 知识扩展
 ### 3.1— 字面量的默认类型
