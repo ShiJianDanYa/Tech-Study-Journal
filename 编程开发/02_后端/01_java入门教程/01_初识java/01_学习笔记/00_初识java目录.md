@@ -4,18 +4,20 @@ tags:
   - Java
   - 学习目录
   - 初识java
-alias: []
-status: 已完成
-priority: P1
+aliases: []
+状态: 已完成
+优先级: 了解
 date: 2026-03-30
 创建时间: 2026-03-30 16:06:37
-修改时间: 2026-12-25 15:06:33
+修改时间: 2026-12-27 20:21:33
 星期: 周一
 学习目标: 掌握java前置知识
 学习时长: 3天
-重点难点: 跨平台原理  jdk jre jvm 三者关系
 banner: "![[pixel-banner-images/冰雪2b (1).jpg]]"
 banner-height: 800
+重点:
+  - 跨平台原理
+  - jdk jre jvm 三者关系
 ---
 # 1— 🎯 初识java目录
 ## 1.1— 1️⃣ 模块概览
@@ -78,8 +80,8 @@ banner-height: 800
 ---
 ## 1.5— 5️⃣ 关联与延伸
 > [!LINK] 🔗 构建知识网络，避免孤岛学习
-> - **⬆️ 上级目录**：[[🈚️]]
-> - **↔️ 同级模块**：[[00_java基础语法目录]]
+> - **⬆️ 上级目录**：[[00_java入门教程总览|Java入门教程]]
+> - **↔️ 同级模块**：[[00_java核心语法总览|java核心语法]]
 > - **📚 拓展资源**：
 >   - [📄 官方文档]({{没有}})
 >   - [📺 优质教程](https://www.bilibili.com/video/BV1TJxCzSEEZ?cid=32961267332&spm_id_from=333.788.videopod.episodes&vd_source=6680861a5f13202ff0b9904d55dae70b&p=2)
