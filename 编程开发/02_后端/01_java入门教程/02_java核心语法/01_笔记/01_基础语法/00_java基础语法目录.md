@@ -9,7 +9,7 @@ alias: []
 优先级: 重点
 date: 2026-03-31
 创建时间: 2026-03-31 17:41:50
-修改时间: 2026-12-27 19:43:34
+修改时间: 2026-12-27 20:13:25
 星期: 周二
 学习目标: 掌握java核心语法
 学习时长: 7天
@@ -92,12 +92,12 @@ banner-height: 1090
 ---
 ## 1.5— 5️⃣ 关联与延伸
 > [!LINK] 🔗 构建知识网络，避免孤岛学习
-> - **⬆️ 上级目录**：🈚️
-> - **↔️ 同级模块**：[[00_初识java目录]] | [[00_流程控制目录]]
+> - **⬆️ 上级目录**：[[00_初识java目录|初识java（前置）]]
+> - **↔️ 同级模块**：[[00_流程控制目录]] | [[00_数组目录]] | [[00_方法目录]] | [[00_java原理目录]]
 > - **📚 拓展资源**：
->   - [📄 官方文档]({{https://heuqqdmbyk.feishu.cn/docx/MClGdPLqoo1iNEx2r7wcq9LNnfg}})
->   - [📺 优质教程]({{https://www.bilibili.com/video/BV1TJxCzSEEZ?spm_id_from=333.788.videopod.episodes&p=9}})
->   - [📖 参考书籍]({{链接}})
+>   - [📄 官方文档](https://heuqqdmbyk.feishu.cn/docx/MClGdPLqoo1iNEx2r7wcq9LNnfg)
+>   - [📺 优质教程](https://www.bilibili.com/video/BV1TJxCzSEEZ)
+>   - [📖 参考书籍·Java核心技术卷I（第12版）](https://book.douban.com/subject/35920145/)
 
 ---
 ## 1.6— 6️⃣ 学习复盘
